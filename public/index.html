@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GK Bot - Interactive Dashboard</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Main Dashboard -->
+  <div class="dashboard">
+    <!-- Header Section -->
+    <header class="dashboard-header">
+      <div class="logo">
+        <i class="fas fa-brain"></i>
+        <h1>GK Bot</h1>
+      </div>
+      <p class="tagline">Your intelligent virtual assistant for facts and information</p>
+    </header>
+
+   
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+      <!-- Features Section -->
+      <section class="features-section">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+          <div class="feature-card" onclick="showFeatureInfo('general')">
+            <i class="fas fa-lightbulb"></i>
+            <h3>General Knowledge</h3>
+            <p>Explore facts across science, history, geography and more</p>
+          </div>
+          <div class="feature-card" onclick="showFeatureInfo('conversational')">
+            <i class="fas fa-comments"></i>
+            <h3>Conversational AI</h3>
+            <p>Natural dialogue with intelligent responses</p>
+          </div>
+          <div class="feature-card" onclick="showFeatureInfo('educational')">
+            <i class="fas fa-book"></i>
+            <h3>Educational</h3>
+            <p>Learn new things with every interaction</p>
+          </div>
+          <div class="feature-card" onclick="showFeatureInfo('realtime')">
+            <i class="fas fa-bolt"></i>
+            <h3>Real-time</h3>
+            <p>Instant responses and up-to-date information</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions">
+        <h2>Quick Start</h2>
+        <div class="action-buttons">
+          <button class="action-btn primary" onclick="startChat()">
+            <i class="fas fa-comment"></i>
+            Start Chatting
+          </button>
+          <button class="action-btn secondary" onclick="showExamples()">
+            <i class="fas fa-lightbulb"></i>
+            See Examples
+          </button>
+          <button class="action-btn secondary" onclick="showFAQ()">
+            <i class="fas fa-question-circle"></i>
+            FAQ
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>Powered by AI • Built with ❤️ for knowledge seekers</p>
+    </footer>
+  </div>
+
+  <!-- Floating Chat Icon -->
+  <div class="chat-icon" id="chatIcon" onclick="toggleChat()">
+    <i class="fas fa-comment-dots"></i>
+  
+  </div>
+  
+  <!-- Chat Container (Initially Hidden) -->
+ <div class="container" id="chatContainer">
+
+  <div class="header">
+    <h2><i class="fas fa-brain"></i> GK Bot</h2>
+    <span class="close-btn" onclick="toggleChat()">&times;</span>
+  </div>
+
+  <div class="chat-intro">
+   
+    <div class="suggestions">
+      <span class="suggestion" onclick="insertSuggestion('What is the capital of France?')">
+        Capital of France
+      </span>
+      <span class="suggestion" onclick="insertSuggestion('Tell me a fact')">
+        Random fact
+      </span>
+      <span class="suggestion" onclick="insertSuggestion('How does AI work?')">
+        How AI works
+      </span>
+      <span class="suggestion" onclick="insertSuggestion('What is your purpose?')">
+        Your purpose
+      </span>
+    </div>
+  </div>
+
+  <!-- ✅ Messages (scrollable) -->
+  <div class="chat-container" id="chat">
+    <div class="message bot-message">
+    <b style="color: blueviolet;">Bot:</b>  Hello! 😊 I'm your GK Assistant. Ask me anything you'd like to know!
+    </div>
+  </div>
+
+  <!-- ✅ Input fixed at bottom -->
+  <div class="input-area">
+    <input
+      type="text"
+      id="msg"
+      placeholder="Ask me anything..."
+      autocomplete="off"
+    />
+    <button id="sendBtn">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </div>
+
+</div>
+  <script src="script.js" defer></script>
+  <script>
+    // Dashboard functionality
+    function showFeatureInfo(feature) {
+      const messages = {
+        'general': 'GK Bot covers thousands of topics including science, history, geography, technology, and more. Ask anything!',
+        'conversational': 'Our AI understands natural language and maintains context throughout conversations for better interaction.',
+        'educational': 'Every conversation is designed to be informative and educational, helping you learn something new.',
+        'realtime': 'Get instant responses to your questions with our fast, efficient AI system.'
+      };
+      
+      alert(messages[feature] || 'Feature information coming soon!');
+    }
+
+    function startChat() {
+      toggleChat();
+    }
+
+    function showExamples() {
+      const examples = [
+        'What is photosynthesis?',
+        'Who discovered penicillin?',
+        'Explain quantum mechanics',
+        'What are the largest countries by area?'
+      ];
+      
+      alert('Try asking:\n\n' + examples.join('\n'));
+    }
+
+    function showFAQ() {
+      const faq = [
+        'Q: How accurate is GK Bot?',
+        'A: Our AI provides information based on trained knowledge with high accuracy.',
+        '',
+        'Q: Is it free to use?',
+        'A: Yes, GK Bot is completely free for all users.',
+        '',
+        'Q: What topics can I ask about?',
+        'A: Science, history, geography, technology, culture, and much more!'
+      ];
+      
+      alert(faq.join('\n'));
+    }
+
+    function insertSuggestion(text) {
+      document.getElementById('msg').value = text;
+      document.getElementById('msg').focus();
+    }
+    
+    function toggleChat() {
+      const chatIcon = document.getElementById('chatIcon');
+      const chatContainer = document.getElementById('chatContainer');
+      
+      if (chatContainer.style.display === 'none' || !chatContainer.classList.contains('show')) {
+        chatContainer.style.display = 'block';
+        // Small delay to ensure display is set before adding class
+        setTimeout(() => {
+          chatContainer.classList.add('show');
+        }, 10);
+        chatIcon.style.display = 'none';
+      } else {
+        chatContainer.classList.remove('show');
+        // Wait for animation to complete before hiding
+        setTimeout(() => {
+          chatContainer.style.display = 'none';
+          chatIcon.style.display = 'block';
+        }, 400);
+      }
+    }
+
+    // Animated counters - commented out since elements don't exist
+    /*
+    document.addEventListener('DOMContentLoaded', function() {
+      animateCounter('knowledgeCount', 1000, 5000);
+      animateCounter('conversationCount', 5000, 10000);
+      animateCounter('userCount', 10000, 50000);
+      animateCounter('rating', 4.9, 5.0);
+    });
+    */
+
+    function animateCounter(elementId, start, end) {
+      const element = document.getElementById(elementId);
+      const duration = 2000;
+      const startTime = Date.now();
+      
+      function updateCounter() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const current = start + (end - start) * progress;
+        
+        if (element) {
+          if (elementId === 'rating') {
+            element.textContent = current.toFixed(1);
+          } else {
+            element.textContent = Math.floor(current) + '+';
+          }
+        }
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        }
+      }
+      
+      updateCounter();
+    }
+  </script>
+</body>
+</html>
